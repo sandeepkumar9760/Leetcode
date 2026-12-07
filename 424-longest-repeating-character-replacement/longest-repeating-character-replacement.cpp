@@ -1,31 +1,34 @@
 class Solution {
 public:
-    int possible(unordered_map<char,int>map , int wd_size){
-        int len = INT_MIN;
+    int possible(unordered_map<char,int>&map , int wd_sz){
+        int len = 0;
         for(auto &it : map){
             len = max(len , it.second);
         }
-        return wd_size-len;
+        return wd_sz-len;
     }
     int characterReplacement(string s, int k) {
         int size = s.size();
         unordered_map<char,int>map;
         int low = 0;
-        int max_len = 0;
+        int ans = INT_MIN;
         for(int high=0;high<size;high++){
             map[s[high]]++;
             if(map.size()>1){
-                int len = possible(map , high-low+1);
+                int len = possible(map ,high-low+1);
                 if(len<=k){
-                    max_len = max(max_len , high-low+1);
+                    ans = max(ans , high-low+1);
                 }else{
                     map[s[low]]--;
+                    if(map[s[low]]==0){
+                        map.erase(s[low]);
+                    }
                     low++;
                 }
             }else{
-                max_len = max(max_len , high-low+1);
+                ans = max(ans , high-low+1);
             }
         }
-        return max_len;
+        return ans;
     }
 };
