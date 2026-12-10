@@ -1,8 +1,8 @@
 class Solution {
 public:
-    bool is_possible(vector<int>&want , vector<int>&have){
-        for(int i=0;i<256;i++){
-            if(have[i]>want[i]){
+    bool check(vector<int>&map1 , vector<int>&map2){
+        for(int i=0;i<128;i++){
+            if(map2[i]<map1[i]){
                 return false;
             }
         }
@@ -10,36 +10,36 @@ public:
     }
     string minWindow(string s, string t) {
         if(t.size()>s.size()) return "";
-        // if(t==s) return s;
-        vector<int>have(256,0);
-        vector<int>want(256,0);
-        for(int i=0;i<t.size();i++){
-            have[t[i]-'A']++;
-        }
-        int low = 0 , high = 0;
-        int ans_low = 0;
-        int ans_high = 0;
+        vector<int>map1(256,0);
+        string ans = "";
         bool possible = false;
-        int final_length = INT_MAX;
-        while(high<s.size()){
-            want[s[high]-'A']++;
-            while(is_possible(want,have)){
+        for(int i=0;i<t.size();i++){
+            map1[t[i]-'A']++;
+        }
+        int low = 0;
+        vector<int>map2(256,0);
+        int left = 0;
+        int right = 0;
+        int ans_len = INT_MAX;
+        for(int i=0;i<s.size();i++){
+            map2[s[i]-'A']++;
+            while(check(map1,map2)){
                 possible = true;
-                int crr_length = high - low + 1;
-                if(crr_length<final_length){
-                    ans_low = low;
-                    ans_high = high;
-                    final_length = crr_length;
+                int crr_len = i-low+1;
+                if(crr_len<ans_len){
+                    left = low;
+                    right = i;
+                    ans_len = crr_len;
                 }
-                want[s[low]-'A']--;
+                map2[s[low]-'A']--;
                 low++;
             }
-            high++;
         }
         if(possible){
-            return s.substr(ans_low,ans_high-ans_low+1);
+            return s.substr(left , right-left+1);
         }else{
             return "";
         }
+
     }
 };
