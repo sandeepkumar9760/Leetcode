@@ -1,27 +1,34 @@
 class Solution {
 public:
+    bool check(vector<int>&map1 , vector<int>&map2){
+        for(int i=0;i<128;i++){
+            if(map1[i]!=map2[i]){
+                return false;
+            }
+        }
+        return true;
+    }
     vector<int> findAnagrams(string s, string p) {
-        int s_size = s.size();
-        int p_size = p.size();
-        if (p_size > s_size)
-            return {};
-        vector<int> ans;
-        vector<int> p_count(26, 0);
-        for (int i = 0; i < p_size; i++) {
-            p_count[p[i] - 'a']++;
+        if(p.size()>s.size()) return {};
+        vector<int>ans;
+        vector<int>map1(128,0);
+        for(int i=0;i<p.size();i++){
+            map1[p[i]-'a']++;
         }
-        vector<int> s_count(26, 0);
-        for (int j = 0; j < p_size; j++) {
-            s_count[s[j] - 'a']++;
+        vector<int>map2(128,0);
+        for(int i=0;i<p.size();i++){
+            map2[s[i]-'a']++;
         }
-        if (s_count == p_count) {
+        if(check(map1,map2)){
             ans.push_back(0);
         }
-        for (int high = p_size; high < s_size; high++) {
-            s_count[s[high] - 'a']++;
-            s_count[s[high - p_size] - 'a']--;
-            if (s_count == p_count) {
-                ans.push_back(high-p_size+1);
+        int low = 0;
+        for(int i=p.size();i<s.size();i++){
+            map2[s[i]-'a']++;
+            map2[s[low]-'a']--;
+            low++;
+            if(check(map1,map2)){
+                ans.push_back(low);
             }
         }
         return ans;
