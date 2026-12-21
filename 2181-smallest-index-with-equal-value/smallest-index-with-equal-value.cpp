@@ -3,7 +3,7 @@ public:
     int smallestEqual(vector<int>& nums) {
         int ans =-1;
         for(int i=0;i<nums.size();i++){
-            if(i%10==nums[i] || i%10==-1){
+            if(i%10==nums[i]){
                 ans = i;
                 break;
             }
