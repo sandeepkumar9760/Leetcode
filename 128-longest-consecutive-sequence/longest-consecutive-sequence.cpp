@@ -6,11 +6,11 @@ public:
             map[nums[i]]++;
         }
         int max_len = 0;
-        for(auto it : map){
+        for(auto &it : map){
             if(map.find(it.first-1)==map.end()){
                 int start_ele = it.first;
-                int len = 1;
-                while(map.find(start_ele+1)!=map.end()){
+                int len = 0;
+                while(map.find(start_ele)!=map.end()){
                     len++;
                     start_ele++;
                 }
