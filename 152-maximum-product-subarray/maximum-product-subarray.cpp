@@ -1,16 +1,15 @@
 class Solution {
 public:
     int maxProduct(vector<int>& nums) {
-        int prefix = 1;
-        int ans = INT_MIN;
-        int suffix = 1;
-        for(int i=0;i<nums.size();i++){
-            if(prefix==0)prefix=1;
-            if(suffix==0)suffix=1;
-            prefix *= nums[i];
-            suffix *= nums[nums.size()-i-1];
-            ans = max(ans,max(prefix,suffix));
+        int crr_prod = nums[0];
+        int min_prod = nums[0];
+        int max_prod = nums[0];
+        for(int i=1;i<nums.size();i++){
+            if(nums[i]<0) swap(crr_prod , min_prod);
+            min_prod = min(min_prod*nums[i] , nums[i]);
+            crr_prod = max(crr_prod*nums[i] , nums[i]);
+            max_prod = max(crr_prod, max_prod);
         }
-        return ans;
+        return max_prod;
     }
 };
