@@ -1,23 +1,18 @@
 class Solution {
 public:
     int firstMissingPositive(vector<int>& nums) {
-        unordered_map<int,int>map;
-        bool zero = false;
-        for(int i=0;i<nums.size();i++){
-            if(nums[i]==0) zero = true;
-            map[nums[i]]++;
-        }
-        for(int i=1;i<=nums.size();i++){
-            if(map.find(i)==map.end()){
-                return i;
+        int n = nums.size();
+        for(int i=0;i<n;i++){
+            while(nums[i]>0 && nums[i]<=n && nums[i]!= nums[nums[i]-1]){
+                swap(nums[i],nums[nums[i]-1]);
             }
         }
-        if(nums.size()==1 && nums[0]!=1) return 1;
-        if(zero){
-            return nums.size();
-        }else{
-            return nums.size()+1;
+
+        for(int i=0;i<n;i++){
+            if(nums[i]!=i+1){
+                return i+1;
+            }
         }
-       
+        return n+1;
     }
 };
